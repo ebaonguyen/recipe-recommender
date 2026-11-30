@@ -1,11 +1,14 @@
 import { useActionState } from "react";
 import type { User } from "@supabase/supabase-js";
+import { useNavigate } from "react-router";
 import { supabase } from "../../auth/supabase";
 
 type FormState = { error: string; message: string };
 const initialState: FormState = { error: "", message: "" };
 
 function Profile({ user }: { user: User }) {
+  const navigate = useNavigate();
+
   async function updateProfile(_previous: FormState, formData: FormData): Promise<FormState> {
     const displayName = formData.get("displayName");
     const email = formData.get("email");
@@ -43,13 +46,25 @@ function Profile({ user }: { user: User }) {
       return { error: "Passwords do not match.", message: "" };
     }
 
+    let passwordUpdated = false;
     try {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) return { error: error.message, message: "" };
-      return { error: "", message: "Password updated." };
+      passwordUpdated = true;
+
+      const { error: signOutError } = await supabase.auth.signOut({ scope: "local" });
+      if (signOutError) {
+        console.error("Sign out after password update failed:", signOutError);
+        return { error: "Password updated, but you could not be logged out. Please log out manually.", message: "" };
+      }
+
+      navigate("/login", { replace: true, state: { passwordReset: true } });
+      return { error: "", message: "Password updated. Please log in again." };
     } catch (error) {
-      console.error("Password update failed:", error);
-      return { error: "Unable to update your password. Please try again.", message: "" };
+      console.error(passwordUpdated ? "Sign out after password update failed:" : "Password update failed:", error);
+      return passwordUpdated
+        ? { error: "Password updated, but you could not be logged out. Please log out manually.", message: "" }
+        : { error: "Unable to update your password. Please try again.", message: "" };
     }
   }
 

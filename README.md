@@ -137,7 +137,7 @@ Backend:
 
 ```bash
 cd backend
-source .venv/bin/activate
+source .venv/scripts/activate
 uvicorn main:app --reload
 ```
 
