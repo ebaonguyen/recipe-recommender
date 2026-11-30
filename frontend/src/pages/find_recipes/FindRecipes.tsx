@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import type { FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import "./Recipes.css";
 import "./FindRecipes.css";
-import { supabase } from "../auth/supabase";
-import Autocomplete from "../Autocomplete";
-import RecipeCard from "./RecipeCard";
-import { useMeals, useSavedRecipes } from "./recipeData";
-import { DIETS, findMatches } from "./recipeMatching";
-import type { DietId } from "./recipeMatching";
+import { supabase } from "../../auth/supabase";
+import Autocomplete from "../../Autocomplete";
+import RecipeCard from "../recipe_card/RecipeCard";
+import { useMeals, useSavedRecipes } from "../../services/recipeData";
+import { DIETS, findMatches } from "../../services/recipeMatching";
+import type { DietId } from "../../services/recipeMatching";
 
 const PAGE_SIZE = 24;
 const PREFERENCES_KEY = "recipe-recommender:find-preferences";

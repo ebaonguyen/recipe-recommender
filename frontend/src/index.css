@@ -79,7 +79,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 
 .nav-brand::before {
-  content: "R";
+  content: "🥗";
   display: inline-grid;
   place-items: center;
   width: 32px;

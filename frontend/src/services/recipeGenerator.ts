@@ -1,4 +1,4 @@
-import type { GeneratedRecipe, InventoryIngredient } from "../types/recipe";
+import type { GeneratedRecipe, InventoryIngredient } from "./AiRecipe";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000")
   .replace(/\/$/, "");

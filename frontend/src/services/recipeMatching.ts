@@ -1,4 +1,4 @@
-import type { Meal } from "./RecipeCard";
+import type { Meal } from "../pages/recipe_card/RecipeCard";
 
 export type DietId =
   | "vegetarian"

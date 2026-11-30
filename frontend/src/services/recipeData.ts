@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../auth/supabase";
-import { MEAL_COLUMNS } from "./RecipeCard";
-import type { Meal } from "./RecipeCard";
+import { MEAL_COLUMNS } from "../pages/recipe_card/RecipeCard";
+import type { Meal } from "../pages/recipe_card/RecipeCard";
 
 export function useMeals() {
   const [meals, setMeals] = useState<Meal[]>([]);

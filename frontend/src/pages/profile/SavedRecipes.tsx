@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { Link } from "react-router";
-import "./Recipes.css";
-import { supabase } from "../auth/supabase";
-import RecipeCard, { MEAL_COLUMNS } from "./RecipeCard";
-import type { Meal } from "./RecipeCard";
+import "../find_recipes/Recipes.css";
+import { supabase } from "../../auth/supabase";
+import RecipeCard, { MEAL_COLUMNS } from "../recipe_card/RecipeCard";
+import type { Meal } from "../recipe_card/RecipeCard";
 
 function SavedRecipes({ user }: { user: User }) {
   const [meals, setMeals] = useState<Meal[]>([]);

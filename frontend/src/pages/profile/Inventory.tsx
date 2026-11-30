@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router";
-import Autocomplete from "../Autocomplete";
+import Autocomplete from "../../Autocomplete";
 import "./Inventory.css";
-import { supabase } from "../auth/supabase";
+import { supabase } from "../../auth/supabase";
 
 type InventoryItem = {
   id: string;

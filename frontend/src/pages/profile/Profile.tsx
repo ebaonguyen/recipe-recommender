@@ -1,6 +1,6 @@
 import { useActionState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { supabase } from "../auth/supabase";
+import { supabase } from "../../auth/supabase";
 
 type FormState = { error: string; message: string };
 const initialState: FormState = { error: "", message: "" };

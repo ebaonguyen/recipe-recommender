@@ -1,6 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { Link } from "react-router";
-import "./Recipes.css";
+import "./find_recipes/Recipes.css";
 
 function Home({ user }: { user: User | null }) {
   const displayName = user?.user_metadata.display_name;

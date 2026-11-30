@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { supabase } from "../auth/supabase";
-import { generateRecipe } from "../services/recipeGenerator";
-import type { GeneratedRecipe, InventoryIngredient } from "./AiRecipe";
+import { supabase } from "../../auth/supabase";
+import { generateRecipe } from "../../services/recipeGenerator";
+import type { GeneratedRecipe, InventoryIngredient } from "../../services/AiRecipe";
 import "./GenerateRecipe.css";
 
 type InventoryRow = {
